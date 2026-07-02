@@ -107,16 +107,6 @@ body {
   animation: float-slow 7s var(--ease-calm) infinite;
 }
 
-@keyframes steam-rise {
-  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
-  15% { opacity: 0.5; }
-  100% { transform: translate3d(var(--drift, 8px), -140px, 0) scale(1.5); opacity: 0; }
-}
-.steam-particle {
-  animation: steam-rise var(--dur, 5s) linear infinite;
-  animation-delay: var(--delay, 0s);
-}
-
 @keyframes pulse-soft {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.45; transform: scale(0.8); }

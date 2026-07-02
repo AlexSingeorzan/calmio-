@@ -11,14 +11,14 @@ export default function StorePage() {
   return (
     <main className="flex min-h-svh flex-col items-center justify-center bg-cream px-6 text-center">
       <Wordmark className="text-3xl" />
-      <div className="relative mt-10 w-[min(50vw,220px)]">
+      <div className="relative mt-10 aspect-[3/4] w-[min(50vw,220px)] overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-milk/60">
         <Image
           src="/images/cup.png"
           alt="Calmio Café iced latte"
-          width={892}
-          height={1188}
+          fill
           priority
-          className="h-auto w-full [mask-image:radial-gradient(ellipse_62%_58%_at_50%_46%,black_52%,transparent_76%)]"
+          sizes="220px"
+          className="object-cover object-[50%_42%]"
         />
       </div>
       <h1 className="mt-8 text-4xl font-bold tracking-tighter text-espresso sm:text-5xl">

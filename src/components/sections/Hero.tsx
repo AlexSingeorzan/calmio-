@@ -107,7 +107,6 @@ export default function Hero() {
           data-blob="b"
           className="absolute -right-[15%] bottom-[-10%] h-[80vh] w-[80vh] rounded-full bg-sand/70 blur-3xl"
         />
-        <div className="absolute top-1/2 left-1/2 h-[85vh] w-[85vh] -translate-x-1/2 -translate-y-[42%] rounded-full bg-[radial-gradient(circle,var(--color-latte)_0%,var(--color-sand)_38%,transparent_68%)] opacity-80" />
       </div>
 
       {/* Floating beans, far layer */}
@@ -149,59 +148,42 @@ export default function Hero() {
           A quiet room, a slow pour, and nowhere else you need to be.
         </motion.p>
 
-        {/* The cup */}
+        {/* The cup — clean editorial frame, no fades */}
         <motion.div
           data-parallax="0.8"
-          initial={{ opacity: 0, y: 60, scale: 0.92 }}
+          initial={{ opacity: 0, y: 60, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: 0.55, duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-10 w-[min(64vw,340px)] sm:w-[min(40vw,380px)]"
+          className="relative mt-12 w-[min(74vw,340px)] sm:w-[min(38vw,380px)]"
         >
-          {/* Steam particles */}
-          <div aria-hidden className="absolute -top-6 left-1/2 z-10 -translate-x-1/2">
-            {[0, 1, 2, 3].map((i) => (
-              <span
-                key={i}
-                className="steam-particle absolute h-10 w-10 rounded-full bg-milk/70 blur-xl"
-                style={
-                  {
-                    left: `${(i - 1.5) * 22}px`,
-                    "--dur": `${4.5 + i}s`,
-                    "--delay": `${i * 1.2}s`,
-                    "--drift": `${(i % 2 ? -1 : 1) * 14}px`,
-                  } as React.CSSProperties
-                }
-              />
-            ))}
-          </div>
-
           <div className="animate-float-slow will-change-transform">
-            <Image
-              src="/images/cup.png"
-              alt="Calmio Café iced latte — espresso melting into cold milk over sparkling ice"
-              width={892}
-              height={1188}
-              priority
-              sizes="(max-width: 640px) 64vw, 380px"
-              className="h-auto w-full [mask-image:radial-gradient(ellipse_62%_58%_at_50%_46%,black_52%,transparent_76%)]"
-            />
-            {/* Glass reflection sliding across the cup */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-[20%] top-[18%] bottom-[12%] overflow-hidden rounded-[3rem]"
-            >
+            <div className="relative aspect-[3/4] overflow-hidden rounded-[2.5rem] shadow-[0_40px_80px_-30px_rgba(58,43,34,0.45)] ring-1 ring-milk/60">
+              <Image
+                src="/images/cup.png"
+                alt="Calmio Café iced latte — espresso melting into cold milk over sparkling ice"
+                fill
+                priority
+                sizes="(max-width: 640px) 74vw, 380px"
+                className="object-cover object-[50%_42%]"
+              />
+              {/* Glass reflection sliding across the frame */}
               <motion.div
-                className="absolute inset-y-0 w-1/4 bg-gradient-to-r from-transparent via-milk/35 to-transparent"
-                animate={reduced ? {} : { x: ["-150%", "450%"] }}
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-milk/30 to-transparent"
+                animate={reduced ? {} : { x: ["-140%", "440%"] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", repeatDelay: 2.5 }}
               />
+              {/* Glass caption */}
+              <span className="glass absolute bottom-4 left-4 rounded-full px-4 py-1.5 text-[11px] font-medium tracking-wide text-espresso">
+                Iced Calmio — our signature
+              </span>
             </div>
           </div>
 
           {/* Soft grounding shadow */}
           <div
             aria-hidden
-            className="absolute -bottom-4 left-1/2 h-8 w-3/5 -translate-x-1/2 rounded-full bg-espresso/15 blur-xl"
+            className="absolute -bottom-6 left-1/2 h-8 w-3/5 -translate-x-1/2 rounded-full bg-espresso/15 blur-xl"
           />
         </motion.div>
 

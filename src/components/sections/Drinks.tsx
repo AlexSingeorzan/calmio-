@@ -13,20 +13,34 @@ const DRINKS = [
   {
     name: "Iced Calmio",
     note: "Double espresso settling through cold oat milk. Our signature.",
+    src: "/images/cup.png",
     crop: "object-[50%_40%]",
     filter: "",
+    badge: null,
   },
   {
     name: "Slow White",
     note: "A flat white pulled long and quiet, textured like silk.",
+    src: "/images/cup.png",
     crop: "object-[50%_72%]",
     filter: "sepia(0.25) brightness(1.06)",
+    badge: null,
   },
   {
     name: "First Light",
     note: "Single-origin filter, brewed by hand. Different every season.",
+    src: "/images/cup.png",
     crop: "object-[50%_18%]",
     filter: "sepia(0.35) contrast(0.95) brightness(1.02)",
+    badge: null,
+  },
+  {
+    name: "Strawberry Refresher",
+    note: "Sparkling strawberry, lemon and mint, poured over ice. The seasonal drop that vanished in a day.",
+    src: "/images/strawberry.jpg",
+    crop: "object-[50%_50%]",
+    filter: "",
+    badge: "Sold out — back soon",
   },
 ] as const;
 
@@ -42,7 +56,7 @@ export default function Drinks() {
           Signature Drinks
         </p>
         <h2 className="max-w-3xl text-5xl leading-[1.02] font-bold tracking-tighter text-espresso sm:text-7xl">
-          Three ways to stay a while.
+          Four ways to stay a while.
         </h2>
 
         <div className="mt-24 flex flex-col gap-28 sm:gap-36">
@@ -61,13 +75,18 @@ export default function Drinks() {
               <div className="relative mx-auto w-full max-w-sm" data-cursor>
                 <div className="sheen relative aspect-[3/4] overflow-hidden rounded-[2.5rem] shadow-2xl transition-transform duration-700 [transition-timing-function:var(--ease-calm)] will-change-transform group-hover:-translate-y-3 group-hover:rotate-[1.5deg] group-hover:scale-[1.02]">
                   <Image
-                    src="/images/cup.png"
+                    src={drink.src}
                     alt={`${drink.name} — Calmio Café`}
                     fill
                     sizes="(max-width: 640px) 90vw, 400px"
                     className={`object-cover transition-transform duration-1000 group-hover:scale-110 ${drink.crop}`}
                     style={{ filter: drink.filter || undefined }}
                   />
+                  {drink.badge && (
+                    <span className="glass-deep absolute top-5 left-5 rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase">
+                      {drink.badge}
+                    </span>
+                  )}
                   {/* Condensation forming on hover */}
                   <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-1000 group-hover:opacity-100">
                     {[...Array(12)].map((_, d) => (

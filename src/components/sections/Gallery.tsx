@@ -15,9 +15,9 @@ gsap.registerPlugin(ScrollTrigger);
  */
 const FRAMES = [
   { title: "The counter", tone: "latte", w: "w-[70vw] sm:w-[42vw]", h: "h-[60vh]" },
-  { title: "Iced Calmio", image: true, w: "w-[70vw] sm:w-[30vw]", h: "h-[70vh]" },
+  { title: "Iced Calmio", src: "/images/cup.png", pos: "object-[50%_45%]", w: "w-[70vw] sm:w-[30vw]", h: "h-[70vh]" },
   { title: "Reading corner", tone: "mocha", w: "w-[80vw] sm:w-[48vw]", h: "h-[55vh]" },
-  { title: "Ceramics", tone: "bone", w: "w-[60vw] sm:w-[26vw]", h: "h-[46vh]" },
+  { title: "Strawberry Refresher", src: "/images/strawberry.jpg", pos: "object-[50%_50%]", w: "w-[60vw] sm:w-[26vw]", h: "h-[46vh]" },
   { title: "Evening light", tone: "espresso", w: "w-[80vw] sm:w-[44vw]", h: "h-[65vh]" },
 ] as const;
 
@@ -81,13 +81,13 @@ export default function Gallery() {
               data-cursor
               className={`group relative shrink-0 snap-center overflow-hidden rounded-[2.5rem] shadow-xl ${frame.w} ${frame.h}`}
             >
-              {"image" in frame && frame.image ? (
+              {"src" in frame ? (
                 <Image
-                  src="/images/cup.png"
-                  alt="Calmio Café iced latte"
+                  src={frame.src}
+                  alt={`${frame.title} — Calmio Café`}
                   fill
                   sizes="70vw"
-                  className="object-cover object-[50%_45%] transition-transform duration-1000 [transition-timing-function:var(--ease-calm)] group-hover:scale-110"
+                  className={`object-cover ${frame.pos} transition-transform duration-1000 [transition-timing-function:var(--ease-calm)] group-hover:scale-110`}
                 />
               ) : (
                 <div className="absolute inset-0 transition-transform duration-1000 [transition-timing-function:var(--ease-calm)] group-hover:scale-110">
